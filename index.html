@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kasir ZHIDO LARIS</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+
+<body>
+
+    <div class="app-container">
+        <header class="shop-header">
+            <h1>TOKO HP & AKSESORIS "ZHIDO LARIS"</h1>
+            <p>JL. Bahagia Sekalu 13</p>
+        </header>
+
+        <nav class="tab-navigation">
+            <button class="tab-btn active" id="tabInputBtn">Page 1: Input Transaksi</button>
+            <button class="tab-btn" id="tabRekapBtn">Page 2: Rekap Harian</button>
+        </nav>
+
+        <section id="pageInput" class="tab-content active">
+            <form id="formTransaksi">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="idPembeli">ID Pembeli</label>
+                        <input type="text" id="idPembeli" required placeholder="Contoh: P001">
+                    </div>
+                    <div class="form-group">
+                        <label for="namaPembeli">Nama Pembeli</label>
+                        <input type="text" id="namaPembeli" required placeholder="Nama lengkap">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="idBarang">ID Barang</label>
+                        <input type="text" id="idBarang" required placeholder="Contoh: BRG01">
+                    </div>
+                    <div class="form-group">
+                        <label for="namaBarang">Nama Barang</label>
+                        <input type="text" id="namaBarang" required placeholder="Nama HP / Aksesoris">
+                    </div>
+                    <div class="form-group">
+                        <label for="hargaSatuan">Harga Satuan (Rp)</label>
+                        <input type="text" id="hargaSatuan" required placeholder="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="jumlahBeli">Jumlah Beli</label>
+                        <input type="number" id="jumlahBeli" min="1" value="1" required>
+                    </div>
+
+                    <div class="form-group highlight-blue">
+                        <label for="jumlahBelanja">Jumlah Belanja (Rp)</label>
+                        <input type="text" id="jumlahBelanja" readonly placeholder="0">
+                    </div>
+                    <div class="form-group highlight-blue">
+                        <label for="diskon">Diskon 5% (Rp)</label>
+                        <input type="text" id="diskon" readonly placeholder="0">
+                    </div>
+                    <div class="form-group highlight-total">
+                        <label for="totalBayar">Total Bayar (Rp)</label>
+                        <input type="text" id="totalBayar" readonly placeholder="0">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="uangKonsumen">Uang Konsumen (Rp)</label>
+                        <input type="text" id="uangKonsumen" required placeholder="0">
+                    </div>
+                    <div class="form-group highlight-green">
+                        <label for="uangKembali">Uang Kembali (Rp)</label>
+                        <input type="text" id="uangKembali" readonly placeholder="0">
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button type="button" class="btn" id="btnReset"
+                        style="background-color: #ef4444; color: white;">Batal / Reset Form</button>
+                    <button type="submit" class="btn btn-success" id="btnSimpan">Simpan Transaksi</button>
+                </div>
+            </form>
+        </section>
+
+        <section id="pageRekap" class="tab-content">
+            <div class="rekap-header">
+                <h2>Data Rekap Transaksi Harian</h2>
+                <button class="btn btn-excel" id="btnExport">Export ke Excel (.csv)</button>
+            </div>
+
+            <div class="table-container">
+                <table id="tabelRekap">
+                    <thead>
+                        <tr>
+                            <th>No</th>
+                            <th>ID Pembeli</th>
+                            <th>Nama Pembeli</th>
+                            <th>ID Barang</th>
+                            <th>Nama Barang</th>
+                            <th>Harga Satuan</th>
+                            <th>Jumlah</th>
+                            <th>Total Bayar</th>
+                        </tr>
+                    </thead>
+                    <tbody id="dataRekapBody">
+                        <tr id="emptyRow">
+                            <td colspan="8" style="text-align: center; color: #888;">Belum ada data transaksi hari ini.
+                            </td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+            <div class="total-summary">
+                <h3>Total Transaksi Perhari: <span id="grandTotalText">Rp 0</span></h3>
+            </div>
+        </section>
+    </div>
+
+    <script src="./assets/script/script.js"></script>
+</body>
+
+</html>
